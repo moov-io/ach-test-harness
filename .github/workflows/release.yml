@@ -65,10 +65,19 @@ jobs:
       contents: write
     name: Publish
     needs: [testing, create_release]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner }}
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        include:
+          - runner: ubuntu-latest
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+          - runner: macos-latest
+            arch: arm64
+          - runner: windows-latest
+            arch: amd64
     steps:
     - name: Set up Go 1.x
       uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -87,6 +96,8 @@ jobs:
 
     - name: Distribute
       run: make dist
+      env:
+        ARCH: ${{ matrix.arch }}
 
     - name: Smoke test
       if: runner.os != 'Windows'
@@ -100,17 +111,14 @@ jobs:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         TAG: ${{ github.ref_name }}
         REPO: ${{ github.repository }}
+        ARCH: ${{ matrix.arch }}
       shell: bash
       run: |
         set -euo pipefail
         if [ "$RUNNER_OS" = "Linux" ]; then
-          asset=./bin/ach-test-harness-linux-amd64
+          asset="./bin/ach-test-harness-linux-$ARCH"
         elif [ "$RUNNER_OS" = "macOS" ]; then
-          if [ "$RUNNER_ARCH" = "ARM64" ]; then
-            asset=./bin/ach-test-harness-darwin-arm64
-          else
-            asset=./bin/ach-test-harness-darwin-amd64
-          fi
+          asset="./bin/ach-test-harness-darwin-$ARCH"
         else
           asset=./bin/ach-test-harness.exe
         fi
