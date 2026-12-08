@@ -28,6 +28,8 @@ func TestConfig__Match(t *testing.T) {
 
 	m.IndividualName = "John Doe"
 	require.False(t, m.Empty())
+
+	require.False(t, Match{StandardEntryClassCode: "PPD"}.Empty())
 }
 
 func TestConfig__Response(t *testing.T) {

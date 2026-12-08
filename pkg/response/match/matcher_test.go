@@ -169,6 +169,67 @@ func TestMatchIndividualName(t *testing.T) {
 	require.False(t, matchedIndividualName(m, ed))
 }
 
+func TestMatchStandardEntryClassCode(t *testing.T) {
+	m := service.Match{
+		StandardEntryClassCode: "PPD",
+	}
+	bh := ach.NewBatchHeader()
+	bh.StandardEntryClassCode = ach.PPD
+
+	require.True(t, matchedStandardEntryClassCode(m, bh))
+
+	m.StandardEntryClassCode = " ppd "
+	require.True(t, matchedStandardEntryClassCode(m, bh))
+
+	bh.StandardEntryClassCode = ach.CCD
+	require.False(t, matchedStandardEntryClassCode(m, bh))
+}
+
+func TestFindActionStandardEntryClassCode(t *testing.T) {
+	action := service.Action{Return: &service.Return{Code: "R03"}}
+
+	file, err := ach.ReadFile(filepath.Join("..", "..", "..", "testdata", "20230809-144155-102000021.ach"))
+	require.NoError(t, err)
+	bh := file.Batches[0].GetHeader()
+	ed := file.Batches[0].GetEntries()[0]
+	sec := bh.StandardEntryClassCode
+	require.NotEmpty(t, sec)
+
+	find := func(match, not service.Match) *service.Action {
+		matcher := Matcher{
+			Logger:    log.NewTestLogger(),
+			Responses: []service.Response{{Match: match, Not: not, Action: action}},
+		}
+		_, processAction := matcher.FindAction(bh, ed)
+		return processAction
+	}
+
+	t.Run("matching code", func(t *testing.T) {
+		require.NotNil(t, find(service.Match{StandardEntryClassCode: sec}, service.Match{}))
+	})
+
+	t.Run("non-matching code", func(t *testing.T) {
+		require.Nil(t, find(service.Match{StandardEntryClassCode: "XXX"}, service.Match{}))
+	})
+
+	t.Run("empty option is ignored", func(t *testing.T) {
+		require.Nil(t, find(service.Match{}, service.Match{}))
+		require.NotNil(t, find(service.Match{CompanyIdentification: bh.CompanyIdentification}, service.Match{}))
+	})
+
+	t.Run("combined with another matcher", func(t *testing.T) {
+		require.NotNil(t, find(service.Match{StandardEntryClassCode: sec, TraceNumber: ed.TraceNumber}, service.Match{}))
+		require.Nil(t, find(service.Match{StandardEntryClassCode: sec, TraceNumber: "000000000000001"}, service.Match{}))
+		require.Nil(t, find(service.Match{StandardEntryClassCode: "XXX", TraceNumber: ed.TraceNumber}, service.Match{}))
+	})
+
+	t.Run("not matcher", func(t *testing.T) {
+		base := service.Match{TraceNumber: ed.TraceNumber}
+		require.Nil(t, find(base, service.Match{StandardEntryClassCode: sec}))
+		require.NotNil(t, find(base, service.Match{StandardEntryClassCode: "XXX"}))
+	})
+}
+
 func TestMatchTraceNumber(t *testing.T) {
 	m := service.Match{
 		TraceNumber: "12345678901234",

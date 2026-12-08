@@ -165,6 +165,13 @@ func (m Matcher) runMatchers(logger log.Logger, matcher service.Match, bh *ach.B
 			negativeMatchers = append(negativeMatchers, "CompanyEntryDescription")
 		}
 	}
+	if matcher.StandardEntryClassCode != "" {
+		if matchedStandardEntryClassCode(matcher, bh) {
+			positiveMatchers = append(positiveMatchers, "StandardEntryClassCode")
+		} else {
+			negativeMatchers = append(negativeMatchers, "StandardEntryClassCode")
+		}
+	}
 
 	// format the list of negative and positive matchers for logging
 	var b strings.Builder
@@ -263,4 +270,8 @@ func matchedCompanyIdentification(m service.Match, bh *ach.BatchHeader) bool {
 
 func matchedCompanyEntryDescription(m service.Match, bh *ach.BatchHeader) bool {
 	return strings.EqualFold(strings.TrimSpace(m.CompanyEntryDescription), strings.TrimSpace(bh.CompanyEntryDescription))
+}
+
+func matchedStandardEntryClassCode(m service.Match, bh *ach.BatchHeader) bool {
+	return strings.EqualFold(strings.TrimSpace(m.StandardEntryClassCode), strings.TrimSpace(bh.StandardEntryClassCode))
 }
