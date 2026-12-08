@@ -118,6 +118,7 @@ type Match struct {
 
 	CompanyIdentification   string
 	CompanyEntryDescription string
+	StandardEntryClassCode  string
 }
 
 func (m Match) Context() map[string]log.Valuer {
@@ -135,7 +136,8 @@ func (m Match) Empty() bool {
 	return m.AccountNumber == "" && m.Amount.Empty() &&
 		string(m.EntryType) == "" && m.IndividualName == "" &&
 		m.RoutingNumber == "" && m.TraceNumber == "" &&
-		m.CompanyIdentification == "" && m.CompanyEntryDescription == ""
+		m.CompanyIdentification == "" && m.CompanyEntryDescription == "" &&
+		m.StandardEntryClassCode == ""
 }
 
 type Amount struct {

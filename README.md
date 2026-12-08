@@ -154,6 +154,7 @@ match:
   # Match on BatchHeader fields
   companyIdentification: <string>
   companyEntryDescription: <string>
+  standardEntryClassCode: <string>  # Case-insensitive match of the SEC code (e.g. PPD, CCD, WEB)
 
 # The not block acts as exclusionary matches on BatchHeader and EntryDetail to prevent matching certain values.
 # Any match here will prevent the action from being selected and ran.
@@ -172,6 +173,7 @@ not:
   # Match on BatchHeader fields
   companyIdentification: <string>
   companyEntryDescription: <string>
+  standardEntryClassCode: <string>  # Case-insensitive match of the SEC code (e.g. PPD, CCD, WEB)
 
 
 # Matching will find at most two Actions in the config file order. One Copy Action and one Return/Correction Action.
