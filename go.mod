@@ -9,7 +9,7 @@ toolchain go1.27.5
 require (
 	github.com/evanphx/json-patch v5.9.11+incompatible
 	github.com/gorilla/mux v1.8.1
-	github.com/moov-io/ach v1.71.0
+	github.com/moov-io/ach v1.71.1
 	github.com/moov-io/base v0.69.1
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/otel v1.48.0
