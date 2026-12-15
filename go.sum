@@ -53,6 +53,8 @@ github.com/markbates/pkger v0.17.1 h1:/MKEtWqtc0mZvu9OinB9UzVN9iYCwLWuyUv4Bw+PCn
 github.com/markbates/pkger v0.17.1/go.mod h1:0JoVlrol20BSywW79rN3kdFFsE5xYM+rSCQDXbLhiuI=
 github.com/moov-io/ach v1.71.0 h1:k2e4+II229hGH+69O+smSB++uo0vaYj/kz/pmVKGs8o=
 github.com/moov-io/ach v1.71.0/go.mod h1:R8QjHO/x8DJjgIBO1drZ2MeUEyxd4qWkS8dYEJbOu24=
+github.com/moov-io/ach v1.71.1 h1:IBVE/nFxLe+ID+piO2m1XmX+uhAuvWPSorqM9grxzDE=
+github.com/moov-io/ach v1.71.1/go.mod h1:9awMMhB0WHM+ga6nbhq09GHQrLnJ1nOz5q2LIfXpKnQ=
 github.com/moov-io/base v0.69.0 h1:hkFYefn3GcjSaRkYW0gjfQ5vjGv3bPFg3NqKmWuFoQQ=
 github.com/moov-io/base v0.69.0/go.mod h1:sRPO8ZGUmDe2DCijHyAQkRUiog7qVOKZzNOkhx6dyiY=
 github.com/moov-io/base v0.69.1 h1:Z9e4ZmLv3pF6GZq64kf4Y4DwjFJjQ+VXK2FIIKAEUHI=
