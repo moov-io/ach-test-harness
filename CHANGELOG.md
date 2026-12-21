@@ -1,3 +1,194 @@
+## v0.19.2 (Released 2026-12-17)
+
+BUILD
+
+- fix(deps): update all (#423). This updates github.com/moov-io/ach to v1.71.2.
+
+## v0.19.1 (Released 2026-12-15)
+
+BUILD
+
+- fix(deps): update module github.com/moov-io/ach to v1.71.1 (#422)
+- fix(deps): update module github.com/moov-io/base to v0.69.1 (#421)
+- chore(deps): update moov/ach-test-harness docker tag to v0.19.0 (#419)
+
+## v0.19.0 (Released 2026-12-10)
+
+IMPROVEMENTS
+
+- matcher: support StandardEntryClassCode (#417)
+- ci: publish linux/arm64 release binary (#418)
+
+BUILD
+
+- fix(deps): update moov-io modules: ach v1.71.0, base v0.69.0, and iso4217 v0.5.1
+- chore(deps): update go toolchain directive to v1.27.5 (#416)
+- ci: bump the zizmor reusable workflow pin (#415)
+- ci: use Dependabot for GitHub Actions updates (#414)
+- fix(deps): update opentelemetry-go monorepo to v1.48.0 (#413)
+- fix(deps): update all (#412)
+
+## v0.18.2 (Released 2026-12-02)
+
+BUILD
+
+- Update the Go dependencies and tidy go.mod. This includes moov-io/ach v1.70.0, moov-io/base v0.68.4, and moov-io/iso4217 v0.5.0.
+- fix(deps): update all (#410)
+- chore(deps): update github/codeql-action action to v4.39.5 (#411)
+
+## v0.18.1 (Released 2026-11-23)
+
+BUG FIXES
+
+- response: write copied entries again, and test the example configs (#407). The harness writes copy, return, and correction files again. ACHDriver.PutFile no longer rejects batches from the harness that have no file header or file control. The harness still validates FTP uploads.
+- build: embed the default config, and smoke test the binary (#408). The binary contains configs/config.default.yml. Binaries from `make dist` and `go install` start outside the repository.
+- cmd: log startup errors, and add -h and -version flags (#406). The program logs the real cause of a startup config error and exits. Before, it had a nil-pointer panic.
+
+IMPROVEMENTS
+
+- -version prints the version and exits. -h prints usage, including APP_CONFIG and APP_CONFIG_SECRETS (#406).
+- docs: add getting started steps, delays and the search API (#409)
+
+BUILD
+
+- chore(deps): update github/codeql-action action to v4.39.4 (#405)
+- fix(deps): update module github.com/moov-io/ach to v1.69.0 (#404)
+- fix(deps): update module github.com/moov-io/ach to v1.68.1 (#403)
+- chore(deps): update all (#402)
+
+## v0.18.0 (Released 2026-11-16)
+
+IMPROVEMENTS
+
+- ci: publish linux/amd64 and linux/arm64 docker tags (#401)
+
+BUILD
+
+- chore(deps): update go toolchain directive to v1.27.4 (#400)
+- fix(deps): update module github.com/moov-io/base to v0.68.2 (#399)
+- fix(deps): update module github.com/moov-io/base to v0.68.1 (#398)
+- chore(deps): update github/codeql-action action to v4.39.3 (#397)
+- chore(deps): update moov/ach-test-harness docker tag to v0.17.2 (#396)
+
+## v0.17.2 (Released 2026-11-03)
+
+BUILD
+
+- fix(deps): bump github.com/moov-io/ach to v1.68.0 (#395). The writer encodes Nacha records as ISO-8859-1.
+- chore(deps): update github/codeql-action action to v4.39.2 (#394)
+- fix(deps): update module github.com/moov-io/ach to v1.67.0 (#393)
+- fix(deps): update module github.com/moov-io/ach to v1.66.0 (#392)
+- fix(deps): update module github.com/moov-io/ach to v1.65.2 (#391)
+- fix(deps): update module github.com/moov-io/base to v0.66.0 (#390)
+- chore(deps): update github/codeql-action action to v4.39.1 (#389)
+- fix(deps): update module github.com/moov-io/ach to v1.65.1 (#388)
+- chore(deps): update go toolchain directive to v1.27.3 (#387)
+- chore(deps): update github/codeql-action action to v4.39.0 (#386)
+- chore(deps): update moov/ach-test-harness docker tag to v0.17.1 (#385)
+
+## v0.17.1 (Released 2026-10-12)
+
+IMPROVEMENTS
+
+- fix: allow disabling admin pprof via config (#384). Servers.Admin.Pprof.Enabled: false disables pprof. If you omit the pprof config, pprof stays on.
+
+BUILD
+
+- chore(deps): update go toolchain directive to v1.27.2 (#383)
+- fix(deps): update all (#382)
+- fix(deps): update module github.com/moov-io/ach to v1.64.0 (#381)
+- fix(deps): update opentelemetry-go monorepo to v1.47.0 (#380)
+- fix(deps): update module github.com/moov-io/ach to v1.63.7 (#379)
+- chore(deps): update github/codeql-action action to v4.38.2 (#378)
+- fix(deps): update module github.com/moov-io/ach to v1.63.6 (#377)
+- chore(deps): update github/codeql-action action to v4.38.1 (#376)
+- chore(deps): update moov/ach-test-harness docker tag to v0.17.0 (#375)
+
+## v0.17.0 (Released 2026-09-17)
+
+IMPROVEMENTS
+
+- feat: support returning ACK entries for CCD (#374). CCD checking credit and savings credit entries (transaction codes 22 and 32) request an acknowledgment when the discretionary data is AK. The harness still uses returns and corrections first. The harness can copy an entry and also return an ACK for it.
+- Add AGENTS.md pointing at org-wide agent instructions
+
+BUG FIXES
+
+- fix: jail entries and batches search path to the FTP root (#358)
+
+BUILD
+
+- fix(deps): bump github.com/moov-io/ach to v1.63.5 and otel sdk/exporters to v1.46.0
+- fix(deps): update module github.com/moov-io/ach to v1.63.4 (#373). This also updates the go directive to 1.26.0.
+- fix(deps): bump google.golang.org/grpc to v1.83.2 (#371)
+- chore(deps): update go toolchain directive to v1.27.1 (#370)
+- fix(deps): update module github.com/moov-io/base to v0.63.3 (#359)
+- Other dependency and CI updates (#349-#357, #360-#369, #372), including zizmor GitHub Actions security analysis (#355)
+
+## v0.16.7 (Released 2026-08-07)
+
+IMPROVEMENTS
+
+- fix: migrate to goftp.io/server/v2 (#347)
+
+BUILD
+
+- chore(deps): bump github.com/moov-io/base to v0.62.1 (#348)
+- fix(deps): update all (#318)
+- fix(deps): update opentelemetry-go monorepo to v1.45.0 (#345)
+- chore(deps): update moov/ach-test-harness docker tag to v0.16.6 (#344)
+
+## v0.16.6 (Released 2026-07-30)
+
+BUILD
+
+- fix(deps): update google.golang.org/grpc to v1.82.1 (GO-2026-6061)
+
+## v0.16.5 (Tagged 2026-07-30, no GitHub release)
+
+BUILD
+
+- fix(deps): update github.com/moov-io/ach to v1.62.0
+- fix(deps): update module github.com/moov-io/ach to v1.61.3 (#343)
+- fix(deps): update module github.com/moov-io/ach to v1.61.2 (#342)
+- chore(deps): update go toolchain directive to v1.26.5 (#341)
+- fix(deps): update all (#340)
+- fix(deps): update opentelemetry-go monorepo to v1.44.0 (#339)
+- chore(deps): update moov/ach-test-harness docker tag to v0.16.4 (#338)
+
+## v0.16.4 (Released 2026-05-11)
+
+BUILD
+
+- Dependency updates: moov-io/ach up to v1.61.0, moov-io/base up to v0.61.2, the Go toolchain up to v1.26.3, OpenTelemetry, and the Renovate config (#320-#337)
+- chore: remove nolint directives
+- test: verify copying includes addenda
+
+## v0.16.3 (Released 2026-01-12)
+
+IMPROVEMENTS
+
+- response: copy addenda02 and addenda05 records over (#319)
+
+BUILD
+
+- build: use macos-latest
+- Dependency updates: moov-io/ach up to v1.55.1, moov-io/base up to v0.60.0, the Go toolchain up to v1.25.5, and OpenTelemetry (#260, #301-#317)
+
+## v0.16.2 (Released 2025-06-24)
+
+BUILD
+
+- build: update moov-io/ach to v1.51.0
+- fix(deps): update module github.com/moov-io/base to v0.56.0 (#300)
+- fix(deps): update module github.com/moov-io/base to v0.55.1 (#298)
+- fix(deps): update module github.com/moov-io/ach to v1.50.0 (#299)
+- chore(deps): update dependency go to v1.24.4 (#297)
+- fix(deps): update module github.com/moov-io/ach to v1.49.2 (#296)
+- fix(deps): update module github.com/moov-io/ach to v1.49.1 (#295)
+- fix(deps): update opentelemetry-go monorepo to v1.36.0 (#294)
+- chore(deps): update moov/ach-test-harness docker tag to v0.16.1 (#293)
+- chore(deps): update dependency go to v1.24.3 (#292)
+
 ## v0.16.1 (Released 2025-05-19)
 
 BUILD

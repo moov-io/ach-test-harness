@@ -4,7 +4,7 @@
 <p align="center">
   <a href="https://github.com/moov-io/ach-test-harness/blob/master/docs/entry-search.md">Project Documentation</a>
   ·
-  <a href="https://moov.io/blog/education/ach-test-harness-guide/">Quickstart Guide</a>
+  <a href="#getting-started">Quickstart Guide</a>
   ·
   <a href="https://slack.moov.io/">Community</a>
   ·
@@ -30,6 +30,8 @@ This project is used in production at an early stage and might undergo breaking 
 
 ## Getting started
 
+The external [blog quickstart guide](https://moov.io/blog/education/ach-test-harness-guide/) can be older than the current release. If the blog quickstart guide and this README are different, use this README.
+
 We publish a [public Docker image `moov/ach-test-harness`](https://hub.docker.com/r/moov/ach-test-harness/) from Docker Hub or use this repository. No configuration is required to serve FTP on `:2222` and metrics at `:3333/metrics` in Prometheus format. <!-- We also have Docker images for [OpenShift](https://quay.io/repository/moov/ach-test-harness?tab=tags) published as `quay.io/moov/ach-test-harness`. -->
 
 The harness serves FTP only. It has no SFTP server.
@@ -45,6 +47,12 @@ $ docker run -p 2222:2222 -p 3333:3333 -p 30000-30009:30000-30009 \
 ```
 
 Without `-v` and `-e APP_CONFIG`, the harness starts with the default config, which has no responses.
+
+Publish the passive FTP ports with `-p 30000-30009:30000-30009`. The `PassivePorts` config value sets these ports.
+
+- Use the passive mode in the FTP client.
+- Do not use the active mode. In the active mode, the harness opens a connection to the FTP client. With Docker port mapping, this connection fails. In that case, the directory list fails with `425 Data connection failed`.
+- If you change `PassivePorts`, publish the same port range.
 
 ### Docker Compose
 
@@ -91,6 +99,8 @@ The admin server on `:3333` serves `/live`, `/ready`, `/metrics` and the [search
 ### config.yml
 
 After setup inspect the configuration file in `./examples/config.yml` and setup some scenarios to match uploaded files.
+
+The harness reads the config only at startup. After you change the config file, start the harness again to load the changes.
 
 ```yaml
 ACHTestHarness:
