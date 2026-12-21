@@ -74,5 +74,9 @@ func main() {
 	response.Register(env.Logger, env.Config.ValidateOpts, env.FTPServer, fileTransformer)
 
 	// Block for a signal to shutdown
-	service.AwaitTermination(env.Logger, termListener)
+	if err := service.AwaitTermination(env.Logger, termListener); err != nil {
+		// A server failed. Exit with a non-zero status. The process exit stops
+		// the servers.
+		os.Exit(1)
+	}
 }

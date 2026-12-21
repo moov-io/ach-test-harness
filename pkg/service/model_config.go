@@ -5,6 +5,7 @@ package service
 import (
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/moov-io/ach"
@@ -222,6 +223,17 @@ func (a *Action) Validate() error {
 		return errors.New("either Return or Correction is required if Delay is set")
 	}
 
+	if a.Return != nil {
+		if err := a.Return.Validate(); err != nil {
+			return err
+		}
+	}
+	if a.Correction != nil {
+		if err := a.Correction.Validate(); err != nil {
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -234,15 +246,23 @@ type Correction struct {
 	Data string
 }
 
+func (c Correction) Validate() error {
+	// ach.LookupChangeCode ignores case, but Addenda98 validation accepts only
+	// upper case codes. Compare with the upper case code.
+	if c.Code != "" && c.Code == strings.ToUpper(c.Code) && ach.LookupChangeCode(c.Code) != nil {
+		return nil
+	}
+	return fmt.Errorf("unexpected correction code %s", c.Code)
+}
+
 type Return struct {
 	Code string
 }
 
 func (r Return) Validate() error {
-	if r.Code == "" {
-		return nil
-	}
-	if code := ach.LookupReturnCode(r.Code); code != nil {
+	// ach.LookupReturnCode ignores case, but Addenda99 validation accepts only
+	// upper case codes. Compare with the upper case code.
+	if r.Code != "" && r.Code == strings.ToUpper(r.Code) && ach.LookupReturnCode(r.Code) != nil {
 		return nil
 	}
 	return fmt.Errorf("unexpected return code %s", r.Code)
