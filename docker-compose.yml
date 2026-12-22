@@ -2,7 +2,7 @@
 
 services:
   harness:
-    image: moov/ach-test-harness:v0.19.2
+    image: moov/ach-test-harness:v0.19.3
     networks:
       - intranet
     ports:
