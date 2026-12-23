@@ -9,7 +9,7 @@ toolchain go1.27.5
 require (
 	github.com/evanphx/json-patch v5.9.11+incompatible
 	github.com/gorilla/mux v1.8.1
-	github.com/moov-io/ach v1.72.0
+	github.com/moov-io/ach v1.72.1
 	github.com/moov-io/base v0.69.3
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/otel v1.48.0
@@ -32,7 +32,7 @@ require (
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
 	github.com/igrmk/treemap/v2 v2.0.1 // indirect
 	github.com/markbates/pkger v0.17.1 // indirect
-	github.com/moov-io/iso3166 v0.6.0 // indirect
+	github.com/moov-io/iso3166 v0.6.1 // indirect
 	github.com/moov-io/iso4217 v0.5.1 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
