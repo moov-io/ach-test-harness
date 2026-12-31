@@ -1,3 +1,11 @@
+## v0.19.6 (Released 2026-12-31)
+
+BUILD
+
+- Update `github.com/moov-io/ach` to v1.72.4 (#438)
+- Update `github.com/moov-io/base` to v0.69.4 (#435)
+- Update Docker Compose tag (#433) and GitHub Actions workflow dependencies (#434)
+
 ## v0.19.2 (Released 2026-12-17)
 
 BUILD
